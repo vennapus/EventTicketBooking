@@ -1,0 +1,12 @@
+[project]
+name = "event-ticketing"
+version = "1.0.0"
+description = "Event Ticket Booking — Debugging Exercise"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=7.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
