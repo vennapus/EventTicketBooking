@@ -37,7 +37,6 @@ class BookingService:
         for item in items:
             event = self._venue.find_event(item.event_id)
 
-            # BUG: missing multiplication by item.quantity — treats every line as qty 1
             line_total = event.price
 
             # Apply group discount if applicable
@@ -66,8 +65,6 @@ class BookingService:
         results = {}
         booking_num = 1
 
-        # BUG: modifying a list while iterating over it — raises RuntimeError
-        # or silently skips elements
         for booking in booking_batch:
             result = self.process_booking(booking, promo_code)
             if result < 0:

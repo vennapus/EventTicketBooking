@@ -13,7 +13,7 @@ import java.util.Map;
 
 /**
  * Entry point for the Event Ticket Booking application.
- * Runs five scenarios to demonstrate the system (and its bugs).
+ * Runs five scenarios to exercise the booking workflow.
  */
 public class App {
 
@@ -45,7 +45,6 @@ public class App {
         // ---------------------------------------------------------------
         // Scenario 2: Promo code booking
         // 3x Comedy Night ($35) with EARLY10 (10% off) = expected $94.50
-        // Using new String("EARLY10") to expose the == vs .equals() bug.
         // ---------------------------------------------------------------
         System.out.println("--- Scenario 2: Promo code booking ---");
         List<TicketRequest> order2 = List.of(
@@ -67,7 +66,7 @@ public class App {
         System.out.printf("Total: $%.2f  (expected $690.00)%n%n", total3);
 
         // ---------------------------------------------------------------
-        // Scenario 4: Batch booking (triggers ConcurrentModificationException)
+        // Scenario 4: Batch booking
         // Batch contains 3 bookings: 1 fail (qty 9999), then 2 successes
         // ---------------------------------------------------------------
         System.out.println("--- Scenario 4: Batch booking ---");
@@ -85,7 +84,7 @@ public class App {
         }
 
         // ---------------------------------------------------------------
-        // Scenario 5: Unknown event seat lookup (triggers NullPointerException)
+        // Scenario 5: Unknown event seat lookup
         // ---------------------------------------------------------------
         System.out.println("--- Scenario 5: Unknown event seat lookup ---");
         try {

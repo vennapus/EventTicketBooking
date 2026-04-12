@@ -27,9 +27,6 @@ public class PromoService {
         if (code == null) {
             return 0;
         }
-        // BUG: Uses == (reference comparison) instead of .equals() for string matching.
-        // This will fail when the caller passes a new String("EARLY10") because ==
-        // compares object references, not string content.
         for (Map.Entry<String, Integer> entry : promoCodes.entrySet()) {
             if (entry.getKey() == code) {
                 return entry.getValue();
@@ -46,8 +43,6 @@ public class PromoService {
      * @return the discount percentage (8.0 for groups of 5+), or 0 if not eligible
      */
     public double getGroupDiscountPercent(int quantity) {
-        // BUG: Uses > instead of >= so a group of exactly 5 does not get the discount,
-        // even though the docstring says "5 or more".
         if (quantity > 5) {
             return 8.0;
         }

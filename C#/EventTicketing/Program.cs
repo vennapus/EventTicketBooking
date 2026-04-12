@@ -29,7 +29,6 @@ var booking2 = new List<TicketRequest>
 {
     new TicketRequest("EVT-002", 3)
 };
-// Dynamically construct the promo code — this is how user input would arrive at runtime
 string promoCode = string.Concat("EARLY", "10");
 double total2 = bookingService.ProcessBooking(booking2, promoCode);
 Console.WriteLine($"Total: ${total2:F2}  (expected: $94.50)");

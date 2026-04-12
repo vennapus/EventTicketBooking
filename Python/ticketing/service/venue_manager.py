@@ -21,13 +21,11 @@ class VenueManager:
 
     def get_available_seats(self, event_id: str) -> int:
         """Return the number of available seats for a given event."""
-        # BUG: dict[key] raises KeyError for unknown keys instead of returning 0
         return self._seats[event_id]
 
     def reserve_seats(self, event_id: str, quantity: int) -> bool:
         """Attempt to reserve the requested number of seats.
         Returns True if the reservation was successful, False if insufficient seats."""
-        # BUG: check-then-act is not atomic — race condition under threading
         available = self._seats.get(event_id, 0)
         if available >= quantity:
             self._seats[event_id] = available - quantity

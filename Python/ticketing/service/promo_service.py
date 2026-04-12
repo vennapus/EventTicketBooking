@@ -22,8 +22,6 @@ class PromoService:
         Returns 0 if the code is None or not recognized."""
         if code is None:
             return 0
-        # BUG: uses `is` (identity check) instead of `==` (equality check).
-        # For dynamically-constructed strings this will fail.
         for key, value in self._promo_codes.items():
             if key is code:
                 return value
@@ -32,7 +30,6 @@ class PromoService:
     def get_group_discount_percent(self, quantity: int) -> float:
         """Return the group discount percentage based on quantity.
         8% discount for bookings of 5 or more tickets for the same event."""
-        # BUG: off-by-one — docstring says "5 or more" but code requires > 5
         if quantity > 5:
             return 8.0
         return 0.0

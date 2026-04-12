@@ -34,8 +34,6 @@ public class VenueManager
     /// </summary>
     public int GetAvailableSeats(string eventId)
     {
-        // BUG: Direct indexer access throws KeyNotFoundException for unknown event IDs.
-        // Should use TryGetValue and return 0 if the event is not found.
         return _seats[eventId];
     }
 
@@ -45,10 +43,6 @@ public class VenueManager
     /// </summary>
     public bool ReserveSeats(string eventId, int quantity)
     {
-        // BUG: Non-atomic check-then-act — reading available, checking, and writing
-        // are separate operations with no synchronization. Under concurrent access,
-        // multiple threads could read the same seat count before any of them update it,
-        // leading to overselling.
         int available = _seats[eventId];
         if (available >= quantity)
         {

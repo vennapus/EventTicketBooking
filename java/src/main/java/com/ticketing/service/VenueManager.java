@@ -44,9 +44,6 @@ public class VenueManager {
      * @return the number of available seats
      */
     public int getAvailableSeats(String eventId) {
-        // BUG: seats.get(eventId) returns null for unknown keys.
-        // Auto-unboxing null Integer to int throws NullPointerException.
-        // Should use getOrDefault(eventId, 0) instead.
         return seats.get(eventId);
     }
 
@@ -58,9 +55,6 @@ public class VenueManager {
      * @return true if the reservation was successful, false otherwise
      */
     public boolean reserveSeats(String eventId, int quantity) {
-        // BUG: Non-atomic check-then-act. In a concurrent environment, two threads
-        // could both read the same "available" value, both pass the check, and both
-        // write back — overselling seats.
         int available = seats.getOrDefault(eventId, 0);
         if (available >= quantity) {
             seats.put(eventId, available - quantity);

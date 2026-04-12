@@ -47,8 +47,6 @@ public class BookingService
         {
             var evt = _venueManager.FindEvent(item.EventId)!;
 
-            // BUG: Missing multiplication by item.Quantity — charges for only 1 ticket
-            // regardless of how many were requested.
             double lineTotal = evt.Price;
 
             // Apply group discount if applicable
@@ -80,8 +78,6 @@ public class BookingService
         var results = new Dictionary<int, double>();
         int index = 0;
 
-        // BUG: Modifying a collection (Remove) while iterating over it with foreach
-        // throws InvalidOperationException at runtime.
         foreach (var booking in bookingBatch)
         {
             double total = ProcessBooking(booking, promoCode);

@@ -1,6 +1,6 @@
 """
 Event Ticket Booking System — main entry point.
-Demonstrates 5 scenarios that expose the bugs.
+Runs 5 scenarios to exercise the booking workflow.
 """
 
 from ticketing.model.event import Event
@@ -52,7 +52,6 @@ def main() -> None:
     print("    3x Comedy Night ($35.00) with 10% off")
 
     booking2 = [TicketRequest("EVT-002", 3)]
-    # Simulating code entered by user at runtime (non-interned string)
     code = "".join(["E", "A", "R", "L", "Y", "1", "0"])
     total2 = booking_service.process_booking(booking2, code)
     print(f"    Result:   ${total2:.2f}")

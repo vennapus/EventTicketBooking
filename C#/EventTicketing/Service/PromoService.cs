@@ -21,9 +21,6 @@ public class PromoService
 
         foreach (var entry in _promoCodes)
         {
-            // BUG: ReferenceEquals compares object references, not string content.
-            // Dynamically constructed strings (e.g., string.Concat("EARLY", "10"))
-            // will have a different reference than the dictionary key.
             if (ReferenceEquals(entry.Key, code))
             {
                 return entry.Value;
@@ -38,8 +35,6 @@ public class PromoService
     /// </summary>
     public double GetGroupDiscountPercent(int quantity)
     {
-        // BUG: Uses > instead of >= so groups of exactly 5 don't get the discount.
-        // The doc comment says "5 or more" but the code requires more than 5.
         if (quantity > 5)
         {
             return 8.0;

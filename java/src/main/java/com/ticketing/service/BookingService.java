@@ -80,15 +80,11 @@ public class BookingService {
     public Map<Integer, Double> processBatch(List<List<TicketRequest>> bookingBatch, String promoCode) {
         Map<Integer, Double> results = new HashMap<>();
         int index = 0;
-        // BUG: Calls bookingBatch.remove(booking) inside a for-each loop over
-        // bookingBatch, which causes ConcurrentModificationException.
         for (List<TicketRequest> booking : bookingBatch) {
             double total = processBooking(booking, promoCode);
             if (total >= 0) {
                 results.put(index, total);
             } else {
-                // Attempt to remove failed bookings from the batch — but modifying
-                // a collection while iterating over it throws ConcurrentModificationException.
                 bookingBatch.remove(booking);
             }
             index++;
